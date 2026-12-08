@@ -1,4 +1,4 @@
-# Meizu Note 16 Pro 临时 Root（CVE-2026-98260 / 免解锁 BL 越狱模式）
+# Meizu Note 16 Pro 临时 Root（CVE-2026-98260 / 免解锁 BL）
 
 在**不解锁 Bootloader、不刷机、不改原厂分区**的前提下，为本机取得临时 root，
 并可 late-load KernelSU（`u:r:ksu:s0`）。**重启即复原**。
@@ -59,6 +59,8 @@ Bootloader：锁定
 
 ## 快速开始
 
+> 下面的 `files/` 指**本仓库里的路径**；如果你是把文件下载到手机，请用你实际存放的路径替换。
+
 前置：已装 [Shizuku](https://shizuku.rikka.app/) 并能用无线调试启动它；系统里已装 KernelSU 管理器（可选，用于加载 KSU）。
 
 ```sh
@@ -116,6 +118,8 @@ conf 必须来自**目标机自己的 boot.img**。同一大版本的不同厂�
 | `files/timer` | conf 驱动版 exploit（ELF64 aarch64，静态链接，334,144 B）。二进制来自 TimerRoot-Next，其上游为 YuKongA/CVE-2026-98260 |
 | `files/Meizu_Note16Pro_6.1.112-....conf` | 本机 20 字段偏移配置（由本机 boot.img 推导） |
 | `files/onekey.sh` | 一键脚本：核对内核串 → 跑 fake → 轮询 → 自动验证 |
+
+`files/timer` SHA-256：`b2bd05d5eac6165007fa4777d6d6beb50175cf424c1b45a83aafc224125dcc95`（334,144 字节）
 
 ## 来源与许可
 
