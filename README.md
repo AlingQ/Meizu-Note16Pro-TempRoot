@@ -24,7 +24,7 @@
 ## 风险（务必读）
 
 - 这是内核漏洞利用：**可能 panic / 硬重启**；失败请重启再试。
-- 成功后 **SELinux 会保持 Permissive 直到重启**，期间不要安装来路不明的模块/APK。
+- 利用过程中会短暂关闭 SELinux 强制模式；本机实测在 KernelSU late-load 之后**最终状态回到 `Enforcing`**（以 `getenforce` 为准）。若你的设备显示 `Permissive`，属正常过渡态，重启即恢复。
 - 成功后 **不要 kill** 那个常驻进程（它用 socket 缓冲钉住 fake cred 页），被回收可能 panic。
 - **同一次开机只跑一次**（`ids`/`leak` 也算一次）。
 - 仅在**你自己拥有**的设备上使用，风险自负。
@@ -44,7 +44,18 @@ $ su -c id
 uid=0(root) gid=0(root) context=u:r:ksu:s0
 ```
 
-注意：首次尝试若出现 `[base] ... count=31` 这类低票数，说明校准退化（多因同一次开机跑过第二次），重启后重试即可。
+`ksud late-load` 之后，KernelSU 管理器（`v3.3.1 (32680-5)`）读到的最终状态：
+
+```
+工作中 [越狱模式]  /  LKM
+内核 6.1.112-android14-11-maybe-dirty
+SELinux 状态：强制执行（Enforcing）
+Seccomp 状态：过滤模式
+Bootloader：锁定
+```
+
+注意 1：首次尝试若出现 `[base] ... count=31` 这类低票数，说明校准退化（多因同一次开机跑过第二次），重启后重试即可。
+注意 2：管理器版本里的 `32680-5` 是「versionCode 32680 + uapi 5」，不是乱码。
 
 ## 快速开始
 
