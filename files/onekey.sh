@@ -1,6 +1,6 @@
 #!/system/bin/sh
 # 重启后一键恢复临时 root —— MEIZU Note 16 Pro / 6.1.112-android14-11-maybe-dirty
-# 用法： ./rish -c 'sh /sdcard/Download/timerroot/onekey.sh'
+# 用法： ./rish -c 'sh <你把 onekey.sh 放哪儿了>/onekey.sh'
 D=/data/local/tmp/tr
 CONF=$D/timer.conf
 echo "[*] 内核: $(uname -r)"
