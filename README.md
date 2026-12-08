@@ -29,6 +29,23 @@
 - **同一次开机只跑一次**（`ids`/`leak` 也算一次）。
 - 仅在**你自己拥有**的设备上使用，风险自负。
 
+## 已验证
+
+在 MEIZU Note 16 Pro（Flyme 12.0.2.4A / 6.1.112-android14-11-maybe-dirty）上实测：
+
+```
+[base] made=512 best=0xffffff7f80000000 count=481
+[+] selinux after write: enforce=0
+[fake] worker setresgid=0 setresuid=0 uid=0 euid=0
+[fake] CapEff: 000001ffffffffff
+[rootd] listening /data/local/tmp/rootd.sock uid=0 euid=0
+[ksu] rc=0
+$ su -c id
+uid=0(root) gid=0(root) context=u:r:ksu:s0
+```
+
+注意：首次尝试若出现 `[base] ... count=31` 这类低票数，说明校准退化（多因同一次开机跑过第二次），重启后重试即可。
+
 ## 快速开始
 
 前置：已装 [Shizuku](https://shizuku.rikka.app/) 并能用无线调试启动它；系统里已装 KernelSU 管理器（可选，用于加载 KSU）。
@@ -85,14 +102,14 @@ conf 必须来自**目标机自己的 boot.img**。同一大版本的不同厂�
 
 | 文件 | 说明 |
 |---|---|
-| `files/timer` | conf 驱动版 exploit（ELF64 aarch64，静态链接，334,144 B），来自上游 YuKongA？→ 见下方许可 |
+| `files/timer` | conf 驱动版 exploit（ELF64 aarch64，静态链接，334,144 B）。二进制来自 TimerRoot-Next，其上游为 YuKongA/CVE-2026-98260 |
 | `files/Meizu_Note16Pro_6.1.112-....conf` | 本机 20 字段偏移配置（由本机 boot.img 推导） |
 | `files/onekey.sh` | 一键脚本：核对内核串 → 跑 fake → 轮询 → 自动验证 |
 
 ## 来源与许可
 
-- exploit 程序：`YuKongA/CVE-2026-98260`（MIT）
-- conf 驱动改造与推导工具：`laobinggunzhao-lab/TimerRoot-Next`（MIT，app 部分）
+- exploit 源码：`YuKongA/CVE-2026-98260`（MIT）
+- conf 驱动改造 / 推导工具 / 预编译 `timer`：`laobinggunzhao-lab/TimerRoot-Next`（MIT）
 - KernelSU（GPL-2.0）用于 late-load
 - 本仓库的 README 与 `onekey.sh` 为整理者编写，可自由转载（注明来源即可）
 
