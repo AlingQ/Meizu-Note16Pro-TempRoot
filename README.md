@@ -1,4 +1,4 @@
-# Meizu Note 16 Pro 临时 Root（CVE-2026-98260 / 免解锁 BL）
+# Meizu Note 16 Pro 临时 Root（CVE-2026-98260 / 免解锁 BL 越狱模式）
 
 在**不解锁 Bootloader、不刷机、不改原厂分区**的前提下，为本机取得临时 root，
 并可 late-load KernelSU（`u:r:ksu:s0`）。**重启即复原**。
